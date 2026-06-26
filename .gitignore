@@ -6,3 +6,4 @@ obj/
 *.suo
 *.gluamdl.*.qc
 TestResults/
+artifacts/

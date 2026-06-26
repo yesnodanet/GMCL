@@ -15,6 +15,19 @@ Function names must match `[A-Za-z_][A-Za-z0-9_]*`. Parameters are normal Lua id
 
 ## Compile
 
+### GUI
+
+Run `GluaMdlCompiler.Gui.exe`, select:
+
+- QC file
+- optional `studiomdl.exe`
+- Garry's Mod game folder
+- optional addon folder for installing `lua/autorun/glua_model.lua`
+
+Then press **Compile**. The log window shows the generated `$keyvalues` step and `studiomdl` output.
+
+### CLI
+
 ```powershell
 dotnet run --project src/GluaMdlCompiler -- compile examples/test_model.qc --studiomdl "C:\path\to\studiomdl.exe" --game "C:\path\to\garrysmod" --addon "C:\path\to\garrysmod\addons\my_addon"
 ```
@@ -46,6 +59,7 @@ The loader reads `util.GetModelInfo(modelPath).ModelKeyValues`, parses the embed
 ```powershell
 dotnet build
 dotnet test
+dotnet publish src/GluaMdlCompiler.Gui -c Release -r win-x64 --self-contained true
 ```
 
 This project embeds GLua through standard QC `$keyvalues`; it does not patch `.mdl` binaries directly.
